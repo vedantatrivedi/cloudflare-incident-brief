@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Incident Brief</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark">ib</span>
+        <div>
+          <b>Incident Brief</b><small>Read-only investigation workspace</small>
+        </div>
+      </div>
+      <div class="tag" id="mode">Connecting…</div>
+    </header>
+    <main>
+      <aside>
+        <p class="eyebrow">SYNTHETIC INCIDENTS</p>
+        <h2>Choose an investigation</h2>
+        <p class="muted">
+          Three controlled scenarios. No production or customer data.
+        </p>
+        <div id="fixtures"></div>
+        <section class="session">
+          <p class="eyebrow">DURABLE SESSION</p>
+          <div id="session-id" class="mono">No active session</div>
+          <button id="copy" class="secondary" disabled>Copy resume link</button>
+          <p class="muted">
+            Refresh after collecting evidence. Your checkpoint survives the
+            reconnect.
+          </p>
+        </section>
+      </aside>
+      <section class="workspace">
+        <section class="hero">
+          <p class="eyebrow">INVESTIGATION</p>
+          <div class="title-row">
+            <h1 id="title">Investigate with evidence.</h1>
+            <span class="tag hidden" id="severity"></span>
+          </div>
+          <p id="description" class="muted">
+            Choose a synthetic incident, collect evidence, run analysis and
+            review the recommendation.
+          </p>
+          <div id="steps" class="steps"></div>
+          <div class="actions">
+            <button id="next" disabled>Choose an incident</button
+            ><span id="status" role="status"></span>
+          </div>
+        </section>
+        <div class="grid">
+          <section class="card">
+            <div class="card-head">
+              <h2>Evidence</h2>
+              <span class="tag" id="count">0 items</span>
+            </div>
+            <div id="evidence"></div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <h2>Investigation report</h2>
+              <span class="tag" id="report-status">Awaiting analysis</span>
+            </div>
+            <div id="report"></div>
+            <div id="review" class="hidden">
+              <label for="review-note">Review note (optional)</label
+              ><textarea
+                id="review-note"
+                maxlength="400"
+                rows="2"
+                placeholder="Record why you accept the recommendation or what else is needed."
+              ></textarea>
+              <div class="actions">
+                <button id="accept">Accept for follow-up</button
+                ><button id="more" class="secondary">
+                  Needs more evidence
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <div class="card-head">
+            <h2>Ask the incident agent</h2>
+            <span class="tag">Evidence only</span>
+          </div>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <form id="chat">
+            <input
+              id="question"
+              aria-label="Question"
+              maxlength="500"
+              placeholder="What evidence supports the hypothesis?"
+              disabled
+            /><button id="send" disabled>Ask</button>
+          </form>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <h2>Checkpoint log</h2>
+            <span class="tag">Durable Object</span>
+          </div>
+          <div id="timeline"></div>
+        </section>
+      </section>
+    </main>
+    <footer>
+      Cloudflare Workers · SQLite-backed Durable Objects · Workers AI · No
+      automatic remediation
+    </footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

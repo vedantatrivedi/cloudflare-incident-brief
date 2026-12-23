@@ -1,0 +1,38 @@
+{
+  "name": "incident-brief-demo",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "INCIDENTS",
+        "class_name": "IncidentAgent"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "IncidentAgent"
+      ]
+    }
+  ],
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+  "vars": {
+    "MODEL_MODE": "workers-ai"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
