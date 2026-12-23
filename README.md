@@ -1,6 +1,6 @@
 # Incident Brief
 
-A small, read-only incident investigation assistant built for the Cloudflare engineering assignment. Synthetic incidents only; nothing connects to production infrastructure or executes remediation.
+A small, read-only incident investigation assistant built for exploring cloudflare. Synthetic incidents only; nothing connects to production infrastructure or executes remediation.
 
 ## Why
 
